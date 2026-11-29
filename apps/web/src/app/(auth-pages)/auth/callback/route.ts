@@ -36,11 +36,21 @@ export async function GET(request: Request) {
 
   revalidatePath('/', 'layout');
 
-  let redirectTo = new URL('/dashboard', requestUrl.origin);
+  const fallbackUrl = new URL('/dashboard', requestUrl.origin);
+  let redirectTo = fallbackUrl;
 
-  if (next) {
-    const decodedNext = decodeURIComponent(next);
-    redirectTo = new URL(decodedNext, requestUrl.origin);
+  // Only allow relative paths that resolve to this application. Checking the
+  // parsed origin also blocks URL parser normalization of backslash variants.
+  if (next?.startsWith('/') && !next.startsWith('//')) {
+    try {
+      const candidate = new URL(next, requestUrl.origin);
+
+      if (candidate.origin === requestUrl.origin) {
+        redirectTo = candidate;
+      }
+    } catch {
+      // Keep the safe dashboard fallback for malformed redirect values.
+    }
   }
 
   return NextResponse.redirect(redirectTo);
