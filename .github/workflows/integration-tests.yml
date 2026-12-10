@@ -101,11 +101,28 @@ jobs:
           done
           echo "Inbucket is ready!"
 
+      - name: Create mock OAuth providers
+        run: |
+          cd apps/database
+          pnpm mock-oauth
+
       - name: Build
         run: pnpm run build
 
+      - name: Note skipped Mockatoo sign-in
+        env:
+          MOCKATOO_TEST_EMAIL: ${{ secrets.MOCKATOO_TEST_EMAIL }}
+          MOCKATOO_TEST_PASSWORD: ${{ secrets.MOCKATOO_TEST_PASSWORD }}
+        run: |
+          if [ -z "$MOCKATOO_TEST_EMAIL" ] || [ -z "$MOCKATOO_TEST_PASSWORD" ]; then
+            echo "::notice::MOCKATOO_TEST_EMAIL/MOCKATOO_TEST_PASSWORD not set; the full Google sign-in test will skip"
+          fi
+
       - name: Run integration tests
         uses: nick-fields/retry@v3
+        env:
+          MOCKATOO_TEST_EMAIL: ${{ secrets.MOCKATOO_TEST_EMAIL }}
+          MOCKATOO_TEST_PASSWORD: ${{ secrets.MOCKATOO_TEST_PASSWORD }}
         with:
           timeout_minutes: 15
           max_attempts: 3

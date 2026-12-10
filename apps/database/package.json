@@ -3,7 +3,8 @@
   "private": true,
   "version": "0.0.0",
   "scripts": {
-    "start": "supabase start",
+    "start": "supabase start && pnpm mock-oauth",
+    "mock-oauth": "sh supabase/create-mock-oauth-providers.sh",
     "stop": "supabase stop",
     "status": "supabase status",
     "gen-types": "supabase gen types typescript --linked --schema public > ../web/src/lib/database.types.ts",
