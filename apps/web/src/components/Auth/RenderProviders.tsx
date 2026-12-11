@@ -4,6 +4,7 @@ import type { ComponentType } from 'react';
 import * as SocialIcons from '@/components/Auth/Icons';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
+import { isMockedProvider } from '@/utils/mock-oauth';
 import type { AuthProvider } from '@/types';
 
 function capitalize(word: string) {
@@ -41,7 +42,7 @@ export const RenderProviders = <TProvider extends AuthProvider,>({
               key={provider}
               type="button"
               variant="outline"
-              disabled={isLoading || isDemo}
+              disabled={isLoading || (isDemo && !isMockedProvider(provider))}
               onClick={() => onProviderLoginRequested(provider)}
               className="w-full justify-center"
             >

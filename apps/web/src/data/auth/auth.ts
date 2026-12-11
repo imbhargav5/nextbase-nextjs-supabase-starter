@@ -1,6 +1,7 @@
 'use server';
 import { actionClient } from '@/lib/safe-action';
 import { createSupabaseClient } from '@/supabase-clients/server';
+import { toSupabaseProvider } from '@/utils/mock-oauth';
 import { toSiteURL } from '@/utils/helpers';
 import { z } from 'zod';
 
@@ -118,7 +119,7 @@ export const signInWithProviderAction = actionClient
       redirectToURL.searchParams.set('next', next);
     }
     const { error, data } = await supabase.auth.signInWithOAuth({
-      provider,
+      provider: toSupabaseProvider(provider),
       options: {
         redirectTo: redirectToURL.toString(),
       },
