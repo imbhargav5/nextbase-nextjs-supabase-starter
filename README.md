@@ -211,7 +211,7 @@ pnpm database#start
 pnpm gen-types-local
 ```
 
-`pnpm database#start` also registers Mockatoo (https://mockatoo.globalunderdog.com), a free mock OAuth provider, as the local stack's Google provider, so "Continue with Google" works locally with no Google app; hosted projects keep the real Google provider.
+`pnpm database#start` runs `npx -y @mockatoo/mockatoo@0.3.0 supabase init --providers google` after `supabase start`, which registers Mockatoo (https://mockatoo.globalunderdog.com), a free mock OAuth provider, as the local stack's Google provider, so "Continue with Google" works locally with no Google app; hosted projects keep the real Google provider. After `supabase db reset`, rerun that command from `apps/database`.
 
 **Option B — Hosted Supabase project:**
 ```bash

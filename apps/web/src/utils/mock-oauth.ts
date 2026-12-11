@@ -1,5 +1,6 @@
 // On the local Supabase stack, Google sign-in goes through Mockatoo, a mock
-// OAuth provider created by apps/database/supabase/create-mock-oauth-providers.sh.
+// OAuth provider created by `npx -y @mockatoo/mockatoo@0.3.0 supabase init --providers google`
+// (run by `pnpm database#start`).
 // Hosted projects (production) keep the real provider.
 
 export const usesLocalSupabase: boolean = (() => {
